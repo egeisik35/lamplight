@@ -4,7 +4,7 @@ Sets the keyboard RGB color and effects on Linux, for laptops and keyboards that
 
 <img src="docs/screenshot.png" alt="Lamplight settings window" width="460">
 
-On Windows, the colors of these keyboards are set under *Settings > Personalization > Dynamic Lighting*. On Linux, the keyboard stays on the color or effect the firmware starts with, and tools for gaming models such as asusctl often do not find it.
+On Windows, the colors of these keyboards are set under *Settings > Personalization > Dynamic Lighting*. On Linux, the keyboard stays on the color or effect the firmware starts with. Tools for gaming models do not always help: asusctl 6.5 does not find the keyboard of the Vivobook below.
 
 ## How it works
 
@@ -56,12 +56,14 @@ sudo make install
 
 Then log out and back in. The keyboard does not change until you choose something.
 
-Version 0.4 was a GNOME extension with its own service. Remove both first:
+Version 0.4 was a GNOME extension with its own service. Remove both first. Settings are not carried over.
 
 ```
 gnome-extensions uninstall lamplight@egeisik35.github.io
 rm -r ~/.local/share/lamplight
 rm ~/.local/share/dbus-1/services/io.github.egeisik35.Lamplight.service
+rm ~/.local/share/glib-2.0/schemas/org.gnome.shell.extensions.lamplight.gschema.xml
+sudo rm /etc/udev/rules.d/70-lamplight-extension.rules
 ```
 
 **Uninstall:** `sudo pacman -R lamplight` on Arch Linux, `sudo make uninstall` elsewhere.
@@ -79,6 +81,8 @@ lamplight firmware
 ```
 
 `lamplight firmware` gives control back to the keyboard. `lamplight --help` lists everything.
+
+On laptops, the brightness follows the keyboard backlight keys (this needs UPower). If white looks tinted, adjust it under **Color Calibration**.
 
 **GNOME:** turn on **Lamplight** in the Extensions app to get the tile.
 
