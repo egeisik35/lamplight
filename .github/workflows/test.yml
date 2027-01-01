@@ -2,14 +2,18 @@ name: test
 on: [push, pull_request]
 jobs:
   test:
-    runs-on: ubuntu-24.04  # ubuntu-latest (26.04) has no Python 3.9
-    strategy:
-      matrix:
-        python: ['3.9', '3.13']
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-gi gir1.2-adw-1 libglib2.0-bin
+      - run: make test
+      - run: sudo make install && lamplight --version && sudo make uninstall
+  oldest-python:
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python }}
+          python-version: '3.9'
       - run: python -I tests/test_lamplight.py
-      - run: python -I lamplight.py --version
+      - run: python lamplight --version

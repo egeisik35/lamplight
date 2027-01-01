@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.gnome.shell.extensions.lamplight" path="/org/gnome/shell/extensions/lamplight/">
+  <schema id="io.github.egeisik35.Lamplight" path="/io/github/egeisik35/Lamplight/">
     <key name="enabled" type="b">
       <default>true</default>
     </key>
@@ -16,7 +16,7 @@
         <choice value="gradient"/>
         <choice value="firmware"/>
       </choices>
-      <default>'solid'</default>
+      <default>'firmware'</default>
     </key>
     <key name="color" type="s">
       <default>'ff5500'</default>
@@ -29,7 +29,7 @@
       <default>1.0</default>
     </key>
     <key name="speed" type="d">
-      <summary>Effect period in seconds</summary>
+      <summary>Length of one cycle in seconds</summary>
       <range min="0.5" max="20"/>
       <default>4.0</default>
     </key>
@@ -51,17 +51,13 @@
       <default>true</default>
     </key>
     <key name="white-balance" type="(ddd)">
-      <summary>Red, green and blue gains (0-1) to match LED colors to the screen</summary>
+      <summary>Strength of the red, green and blue LEDs, 0-1</summary>
       <default>(1.0, 1.0, 1.0)</default>
     </key>
     <key name="gamma" type="d">
-      <summary>Color response curve; 2.2 matches screens, 1.0 sends raw values</summary>
+      <summary>2.2 matches screens, 1.0 sends raw values</summary>
       <range min="1.0" max="3.0"/>
       <default>2.2</default>
-    </key>
-    <key name="lamp-count" type="i">
-      <summary>Written by the service: lamps on the largest device (0 = none found)</summary>
-      <default>0</default>
     </key>
     <key name="status" type="s">
       <summary>Written by the service: empty, 'no-device' or 'no-access'</summary>

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lamplight
+GenericName=Keyboard Lighting
+Comment=Set keyboard RGB colors and effects
+Exec=lamplight gui
+Icon=io.github.egeisik35.Lamplight
+Categories=Settings;HardwareSettings;GTK;
+Keywords=RGB;keyboard;backlight;LED;color;Dynamic Lighting;LampArray;
+StartupNotify=true

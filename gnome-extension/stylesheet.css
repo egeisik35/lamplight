@@ -1,0 +1,15 @@
+.lamplight-colors {
+  spacing: 6px;
+}
+
+.lamplight-color {
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  border: 2px solid rgba(128, 128, 128, 0.4);
+}
+
+.lamplight-color:checked,
+.lamplight-color:focus {
+  box-shadow: 0 0 0 2px -st-accent-color;
+}

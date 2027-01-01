@@ -1,8 +1,7 @@
 [Unit]
-Description=Lamplight keyboard lighting service
+Description=Lamplight keyboard lighting
 Documentation=https://github.com/egeisik35/lamplight
-PartOf=graphical-session.target
-After=graphical-session.target
+ConditionUser=!@system
 
 [Service]
 ExecStart=@BINDIR@/lamplight service
@@ -10,4 +9,4 @@ Restart=on-failure
 RestartSec=3
 
 [Install]
-WantedBy=graphical-session.target
+WantedBy=default.target

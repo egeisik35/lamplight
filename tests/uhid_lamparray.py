@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """End-to-end test of lamplight against virtual LampArray keyboards.
 
-Creates a fake HID device through /dev/uhid for each recorded descriptor
-(Microsoft's reference device, Lenovo LOQ), answers its feature reports
-like real firmware would, and checks that lamplight finds it, writes udev
-rules for it, and lights its lamps correctly. Only the virtual device is
-touched: real keyboards on the machine keep their colors.
+Creates a virtual HID device through /dev/uhid for each recorded descriptor,
+answers its feature reports like firmware would, and checks that lamplight
+finds it and lights its lamps correctly. Real keyboards are not touched.
 
 Needs root for /dev/uhid:  sudo python3 tests/uhid_lamparray.py
 """
@@ -17,8 +15,8 @@ import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..'))
-import lamplight  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, '..', 'lamplight'))
+import hid  # noqa: E402
 
 # linux/uhid.h
 UHID_DESTROY, UHID_START, UHID_GET_REPORT, UHID_GET_REPORT_REPLY = 1, 2, 9, 10
@@ -33,7 +31,7 @@ class FakeLampArray:
 
     def __init__(self, descriptor, lamps=24, width_um=300_000, height_um=100_000):
         self.descriptor = descriptor
-        (self.reports,) = lamplight.parse_descriptor(descriptor)
+        (self.reports,) = hid.parse_descriptor(descriptor)
         self.by_id = {rid: (name, size) for name, (rid, size) in self.reports.items()}
         self.lamps, self.width, self.height = lamps, width_um, height_um
         self.colors = [(0, 0, 0)] * lamps
@@ -126,11 +124,9 @@ def check(name, descriptor_file):
     try:
         sys_path = find_virtual_hidraw()
         node = '/dev/' + os.path.basename(sys_path)
-        assert lamplight.is_lamparray(sys_path), 'probe does not recognise the device'
-        assert any(f'{VENDOR:04X}:{PRODUCT:04X}' in r.upper() for r in lamplight.udev_rules()), \
-            'no udev rule generated'
+        assert hid.lamp_arrays(sys_path), 'probe does not recognise the device'
 
-        dev = lamplight.LampArray(node, fake.reports)
+        dev = hid.LampArray(node, fake.reports)
         assert dev.count == fake.lamps, f'lamp count {dev.count} != {fake.lamps}'
         assert dev.kind == 'Keyboard'
         assert all(0 <= x <= 1 and 0 <= y <= 1 for x, y in dev.positions)

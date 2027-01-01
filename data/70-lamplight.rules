@@ -1,0 +1,4 @@
+# Give the logged-in user access to HID LampArray devices. "lamplight probe"
+# reads the report descriptor, so no other device matches. The file must sort
+# before 73-seat-late.rules, which handles the uaccess tag.
+SUBSYSTEM=="hidraw", ACTION!="remove", PROGRAM="@BINDIR@/lamplight probe /sys%p", TAG+="uaccess"
